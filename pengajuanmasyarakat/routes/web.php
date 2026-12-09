@@ -106,30 +106,51 @@ Route::middleware(['auth', AdminMiddleware::class])
     ->name('admin.')
     ->group(function () {
 
+        // ==================================================
         // DASHBOARD
+        // ==================================================
+
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
 
+
+        // ==================================================
         // DATA PENGAJUAN
+        // ==================================================
+
         Route::get('/pengajuan', [AdminPengajuanController::class, 'index'])
             ->name('pengajuan.index');
 
+        // Detail pengajuan
         Route::get('/pengajuan/{id}', [AdminPengajuanController::class, 'detail'])
-            ->whereNumber('id')->name('pengajuan.detail');
+            ->whereNumber('id')
+            ->name('pengajuan.detail');
 
+        // Halaman edit status pengajuan
         Route::get('/pengajuan/{id}/edit', [AdminPengajuanController::class, 'edit'])
-            ->whereNumber('id')->name('pengajuan.edit');
+            ->whereNumber('id')
+            ->name('pengajuan.edit');
 
+        // Simpan perubahan status pengajuan
         Route::put('/pengajuan/{id}', [AdminPengajuanController::class, 'update'])
-            ->whereNumber('id')->name('pengajuan.update');
+            ->whereNumber('id')
+            ->name('pengajuan.update');
 
+        // Hapus pengajuan
         Route::delete('/pengajuan/{id}', [AdminPengajuanController::class, 'destroy'])
-            ->whereNumber('id')->name('pengajuan.destroy');
+            ->whereNumber('id')
+            ->name('pengajuan.destroy');
 
+        // Cetak pengajuan
         Route::get('/pengajuan/{id}/cetak', [AdminPengajuanController::class, 'cetak'])
-            ->whereNumber('id')->name('pengajuan.cetak');
+            ->whereNumber('id')
+            ->name('pengajuan.cetak');
 
+
+        // ==================================================
         // DATA MASYARAKAT
+        // ==================================================
+
         Route::get('/masyarakat', [MasyarakatController::class, 'index'])
             ->name('masyarakat.index');
 
@@ -140,18 +161,26 @@ Route::middleware(['auth', AdminMiddleware::class])
             ->name('masyarakat.store');
 
         Route::get('/masyarakat/{id}', [MasyarakatController::class, 'detail'])
-            ->whereNumber('id')->name('masyarakat.detail');
+            ->whereNumber('id')
+            ->name('masyarakat.detail');
 
         Route::get('/masyarakat/{id}/edit', [MasyarakatController::class, 'edit'])
-            ->whereNumber('id')->name('masyarakat.edit');
+            ->whereNumber('id')
+            ->name('masyarakat.edit');
 
         Route::put('/masyarakat/{id}', [MasyarakatController::class, 'update'])
-            ->whereNumber('id')->name('masyarakat.update');
+            ->whereNumber('id')
+            ->name('masyarakat.update');
 
         Route::delete('/masyarakat/{id}', [MasyarakatController::class, 'destroy'])
-            ->whereNumber('id')->name('masyarakat.destroy');
+            ->whereNumber('id')
+            ->name('masyarakat.destroy');
 
+
+        // ==================================================
         // DATA PETUGAS
+        // ==================================================
+
         Route::get('/petugas', [PetugasController::class, 'index'])
             ->name('petugas.index');
 
@@ -162,18 +191,26 @@ Route::middleware(['auth', AdminMiddleware::class])
             ->name('petugas.store');
 
         Route::get('/petugas/{id}', [PetugasController::class, 'detail'])
-            ->whereNumber('id')->name('petugas.detail');
+            ->whereNumber('id')
+            ->name('petugas.detail');
 
         Route::get('/petugas/{id}/edit', [PetugasController::class, 'edit'])
-            ->whereNumber('id')->name('petugas.edit');
+            ->whereNumber('id')
+            ->name('petugas.edit');
 
         Route::put('/petugas/{id}', [PetugasController::class, 'update'])
-            ->whereNumber('id')->name('petugas.update');
+            ->whereNumber('id')
+            ->name('petugas.update');
 
         Route::delete('/petugas/{id}', [PetugasController::class, 'destroy'])
-            ->whereNumber('id')->name('petugas.destroy');
+            ->whereNumber('id')
+            ->name('petugas.destroy');
 
-        // KATEGORI
+
+        // ==================================================
+        // KATEGORI PENGAJUAN
+        // ==================================================
+
         Route::get('/kategori', [KategoriController::class, 'index'])
             ->name('kategori.index');
 
@@ -184,29 +221,45 @@ Route::middleware(['auth', AdminMiddleware::class])
             ->name('kategori.store');
 
         Route::get('/kategori/{id}/edit', [KategoriController::class, 'edit'])
-            ->whereNumber('id')->name('kategori.edit');
+            ->whereNumber('id')
+            ->name('kategori.edit');
 
         Route::put('/kategori/{id}', [KategoriController::class, 'update'])
-            ->whereNumber('id')->name('kategori.update');
+            ->whereNumber('id')
+            ->name('kategori.update');
 
         Route::delete('/kategori/{id}', [KategoriController::class, 'destroy'])
-            ->whereNumber('id')->name('kategori.destroy');
+            ->whereNumber('id')
+            ->name('kategori.destroy');
 
+
+        // ==================================================
         // VERIFIKASI
+        // ==================================================
+
         Route::get('/verifikasi', [AdminVerifikasiController::class, 'index'])
             ->name('verifikasi.index');
 
         Route::get('/verifikasi/{id}', [AdminVerifikasiController::class, 'detail'])
-            ->whereNumber('id')->name('verifikasi.detail');
+            ->whereNumber('id')
+            ->name('verifikasi.detail');
 
+
+        // ==================================================
         // LAPORAN
+        // ==================================================
+
         Route::get('/laporan', [LaporanController::class, 'index'])
             ->name('laporan.index');
 
         Route::get('/laporan/cetak', [LaporanController::class, 'cetak'])
             ->name('laporan.cetak');
 
+
+        // ==================================================
         // MANAJEMEN USER
+        // ==================================================
+
         Route::get('/user', [UserController::class, 'index'])
             ->name('user.index');
 
@@ -217,13 +270,16 @@ Route::middleware(['auth', AdminMiddleware::class])
             ->name('user.store');
 
         Route::get('/user/{id}/edit', [UserController::class, 'edit'])
-            ->whereNumber('id')->name('user.edit');
+            ->whereNumber('id')
+            ->name('user.edit');
 
         Route::put('/user/{id}', [UserController::class, 'update'])
-            ->whereNumber('id')->name('user.update');
+            ->whereNumber('id')
+            ->name('user.update');
 
         Route::delete('/user/{id}', [UserController::class, 'destroy'])
-            ->whereNumber('id')->name('user.destroy');
+            ->whereNumber('id')
+            ->name('user.destroy');
 
     });
 
@@ -237,7 +293,7 @@ Route::middleware(['auth', PetugasMiddleware::class])
     ->name('petugas.')
     ->group(function () {
 
-        // DASHBOARD PETUGAS
+        // DASHBOARD
         Route::get('/dashboard', [PetugasDashboardController::class, 'index'])
             ->name('dashboard');
 
@@ -246,10 +302,12 @@ Route::middleware(['auth', PetugasMiddleware::class])
             ->name('pengajuan.index');
 
         Route::get('/pengajuan/{id}', [PetugasPengajuanController::class, 'detail'])
-            ->whereNumber('id')->name('pengajuan.detail');
+            ->whereNumber('id')
+            ->name('pengajuan.detail');
 
         Route::post('/pengajuan/{id}/proses', [PetugasPengajuanController::class, 'proses'])
-            ->whereNumber('id')->name('pengajuan.proses');
+            ->whereNumber('id')
+            ->name('pengajuan.proses');
 
         // VERIFIKASI
         Route::get('/verifikasi', [PetugasVerifikasiController::class, 'index'])
@@ -296,16 +354,21 @@ Route::middleware(['auth', MasyarakatMiddleware::class])
             ->name('pengajuan.store');
 
         Route::get('/pengajuan/{id}', [MasyarakatPengajuanController::class, 'detail'])
-            ->whereNumber('id')->name('pengajuan.detail');
+            ->whereNumber('id')
+            ->name('pengajuan.detail');
 
         Route::get('/pengajuan/{id}/edit', [MasyarakatPengajuanController::class, 'edit'])
-            ->whereNumber('id')->name('pengajuan.edit');
+            ->whereNumber('id')
+            ->name('pengajuan.edit');
 
         Route::put('/pengajuan/{id}', [MasyarakatPengajuanController::class, 'update'])
-            ->whereNumber('id')->name('pengajuan.update');
+            ->whereNumber('id')
+            ->name('pengajuan.update');
 
         Route::delete('/pengajuan/{id}', [MasyarakatPengajuanController::class, 'destroy'])
-            ->whereNumber('id')->name('pengajuan.destroy');
+            ->whereNumber('id')
+            ->name('pengajuan.destroy');
+
 
         // DOKUMEN
         Route::get('/dokumen', [DokumenController::class, 'index'])
@@ -317,6 +380,7 @@ Route::middleware(['auth', MasyarakatMiddleware::class])
         Route::post('/dokumen', [DokumenController::class, 'store'])
             ->name('dokumen.store');
 
+
         // RIWAYAT
         Route::get('/riwayat', [RiwayatController::class, 'index'])
             ->name('riwayat.index');
@@ -324,6 +388,7 @@ Route::middleware(['auth', MasyarakatMiddleware::class])
         // STATUS
         Route::get('/status', [RiwayatController::class, 'index'])
             ->name('status.index');
+
 
         // PROFIL
         Route::get('/profil', [ProfilController::class, 'index'])

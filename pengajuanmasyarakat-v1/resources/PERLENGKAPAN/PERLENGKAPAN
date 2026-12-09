@@ -1,0 +1,187 @@
+APLIKASI-PENGAJUAN-MASYARAKAT/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │
+│   │   │   ├── Auth/
+│   │   │   │   ├── LoginController.php
+│   │   │   │   ├── RegisterController.php
+│   │   │   │   └── LogoutController.php
+│   │   │
+│   │   │   ├── Admin/
+│   │   │   │   ├── DashboardController.php
+│   │   │   │   ├── PengajuanController.php
+│   │   │   │   ├── KategoriController.php
+│   │   │   │   ├── MasyarakatController.php
+│   │   │   │   ├── PetugasController.php
+│   │   │   │   ├── VerifikasiController.php
+│   │   │   │   ├── LaporanController.php
+│   │   │   │   └── UserController.php
+│   │   │
+│   │   │   ├── Petugas/
+│   │   │   │   ├── DashboardController.php
+│   │   │   │   ├── PengajuanController.php
+│   │   │   │   ├── VerifikasiController.php
+│   │   │   │   ├── TanggapanController.php
+│   │   │   │   └── StatusController.php
+│   │   │
+│   │   │   └── Masyarakat/
+│   │   │       ├── DashboardController.php
+│   │   │       ├── PengajuanController.php
+│   │   │       ├── RiwayatController.php
+│   │   │       ├── DokumenController.php
+│   │   │       └── ProfilController.php
+│   │   │
+│   │   └── Middleware/
+│   │       ├── AdminMiddleware.php
+│   │       ├── PetugasMiddleware.php
+│   │       └── MasyarakatMiddleware.php
+│   │
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Masyarakat.php
+│   │   ├── Petugas.php
+│   │   ├── KategoriPengajuan.php
+│   │   ├── Pengajuan.php
+│   │   ├── DokumenPengajuan.php
+│   │   ├── VerifikasiPengajuan.php
+│   │   ├── Tanggapan.php
+│   │   ├── RiwayatPengajuan.php
+│   │   └── Notifikasi.php
+│   │
+│   └── Providers/
+│
+├── database/
+│   ├── migrations/
+│   │   ├── create_users_table.php
+│   │   ├── create_masyarakats_table.php
+│   │   ├── create_petugas_table.php
+│   │   ├── create_kategori_pengajuans_table.php
+│   │   ├── create_pengajuans_table.php
+│   │   ├── create_dokumen_pengajuans_table.php
+│   │   ├── create_verifikasi_pengajuans_table.php
+│   │   ├── create_tanggapans_table.php
+│   │   ├── create_riwayat_pengajuans_table.php
+│   │   └── create_notifikasis_table.php
+│   │
+│   └── seeders/
+│       ├── DatabaseSeeder.php
+│       ├── UserSeeder.php
+│       ├── AdminSeeder.php
+│       ├── PetugasSeeder.php
+│       ├── MasyarakatSeeder.php
+│       └── KategoriPengajuanSeeder.php
+│
+├── resources/
+│   └── views/
+│       │
+│       ├── layouts/
+│       │   ├── admin.blade.php
+│       │   ├── petugas.blade.php
+│       │   └── masyarakat.blade.php
+│       │
+│       ├── auth/
+│       │   ├── login.blade.php
+│       │   └── register.blade.php
+│       │
+│       ├── admin/
+│       │   ├── dashboard.blade.php
+│       │   │
+│       │   ├── pengajuan/
+│       │   │   ├── index.blade.php
+│       │   │   ├── detail.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── cetak.blade.php
+│       │   │
+│       │   ├── kategori/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   └── edit.blade.php
+│       │   │
+│       │   ├── masyarakat/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── detail.blade.php
+│       │   │
+│       │   ├── petugas/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── detail.blade.php
+│       │   │
+│       │   ├── verifikasi/
+│       │   │   ├── index.blade.php
+│       │   │   └── detail.blade.php
+│       │   │
+│       │   ├── laporan/
+│       │   │   ├── index.blade.php
+│       │   │   └── cetak.blade.php
+│       │   │
+│       │   └── user/
+│       │       ├── index.blade.php
+│       │       ├── create.blade.php
+│       │       └── edit.blade.php
+│       │
+│       ├── petugas/
+│       │   ├── dashboard.blade.php
+│       │   │
+│       │   ├── pengajuan/
+│       │   │   ├── index.blade.php
+│       │   │   ├── detail.blade.php
+│       │   │   └── proses.blade.php
+│       │   │
+│       │   ├── verifikasi/
+│       │   │   └── index.blade.php
+│       │   │
+│       │   ├── tanggapan/
+│       │   │   ├── index.blade.php
+│       │   │   └── create.blade.php
+│       │   │
+│       │   └── status/
+│       │       └── index.blade.php
+│       │
+│       └── masyarakat/
+│           ├── dashboard.blade.php
+│           │
+│           ├── pengajuan/
+│           │   ├── index.blade.php
+│           │   ├── create.blade.php
+│           │   ├── detail.blade.php
+│           │   └── edit.blade.php
+│           │
+│           ├── dokumen/
+│           │   ├── index.blade.php
+│           │   └── upload.blade.php
+│           │
+│           ├── riwayat/
+│           │   └── index.blade.php
+│           │
+│           ├── status/
+│           │   └── index.blade.php
+│           │
+│           └── profil/
+│               └── index.blade.php
+│
+├── routes/
+│   ├── web.php
+│   └── api.php
+│
+├── public/
+│   ├── css/
+│   ├── js/
+│   ├── images/
+│   └── uploads/
+│       └── dokumen-pengajuan/
+│
+├── storage/
+│
+├── vendor/
+│
+├── tests/
+│
+├── .env
+├── artisan
+├── composer.json
+└── README.md

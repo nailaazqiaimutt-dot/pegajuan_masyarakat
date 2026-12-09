@@ -24,14 +24,14 @@ class Pengajuan extends Model
         'tanggal_pengajuan' => 'date',
     ];
 
-    // Relasi ke data masyarakat
+    // Relasi ke masyarakat
     public function masyarakat()
     {
         return $this->belongsTo(Masyarakat::class, 'masyarakat_id');
     }
 
     // Relasi ke kategori pengajuan
-    public function kategoriPengajuan()
+    public function kategori()
     {
         return $this->belongsTo(
             KategoriPengajuan::class,
@@ -48,6 +48,9 @@ class Pengajuan extends Model
     // Relasi ke dokumen pengajuan
     public function dokumen()
     {
-        return $this->hasMany(DokumenPengajuan::class, 'pengajuan_id');
+        return $this->hasMany(
+            DokumenPengajuan::class,
+            'pengajuan_id'
+        );
     }
 }

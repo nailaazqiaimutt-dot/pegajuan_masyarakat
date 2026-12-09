@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Masyarakat extends Model
 {
@@ -12,11 +11,27 @@ class Masyarakat extends Model
     protected $fillable = [
         'user_id',
         'nik',
-        'alamat',
+        'tempat_lahir',
+        'tanggal_lahir',
+        'jenis_kelamin',
+        'pekerjaan',
+        'alamat_lengkap',
+        'desa_kelurahan',
+        'kecamatan',
+        'kabupaten',
     ];
 
-    public function user(): BelongsTo
+    protected $casts = [
+        'tanggal_lahir' => 'date',
+    ];
+
+    public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function pengajuans()
+    {
+        return $this->hasMany(Pengajuan::class, 'masyarakat_id');
     }
 }

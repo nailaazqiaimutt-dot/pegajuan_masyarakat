@@ -9,13 +9,13 @@ use Illuminate\Http\Request;
 class PengajuanController extends Controller
 {
     /**
-     * Menampilkan daftar seluruh pengajuan masyarakat.
+     * Menampilkan daftar pengajuan.
      */
     public function index()
     {
         $pengajuans = Pengajuan::with([
             'masyarakat.user',
-            'kategoriPengajuan',
+            'kategori',
         ])
         ->latest()
         ->paginate(10);
@@ -26,13 +26,23 @@ class PengajuanController extends Controller
     /**
      * Menampilkan detail pengajuan.
      */
-    public function show($id)
+    public function detail($id)
     {
         $pengajuan = Pengajuan::with([
             'masyarakat.user',
-            'kategoriPengajuan',
+            'kategori',
+            'petugas',
+            'dokumen',
         ])->findOrFail($id);
 
         return view('admin.pengajuan.show', compact('pengajuan'));
+    }
+
+    /**
+     * Alias untuk route show.
+     */
+    public function show($id)
+    {
+        return $this->detail($id);
     }
 }

@@ -1,0 +1,106 @@
+erDiagram
+    users ||--o| masyarakats : "memiliki profil"
+    users ||--o| petugas : "memiliki profil"
+    users ||--o{ notifikasis : "menerima"
+    users ||--o{ verifikasi_pengajuans : "memverifikasi"
+    users ||--o{ tanggapans : "menulis"
+    users |o--o{ riwayat_pengajuans : "mengubah"
+    masyarakats ||--o{ pengajuans : "mengajukan"
+    kategori_pengajuans ||--o{ pengajuans : "mengelompokkan"
+    petugas |o--o{ pengajuans : "menangani"
+    pengajuans ||--o{ dokumen_pengajuans : "dilampiri"
+    pengajuans ||--o{ verifikasi_pengajuans : "diverifikasi"
+    pengajuans ||--o{ tanggapans : "ditanggapi"
+    pengajuans ||--o{ riwayat_pengajuans : "tercatat"
+
+    users {
+        bigint id PK
+        string name
+        string username UK
+        string password
+        enum role "admin|petugas|masyarakat"
+        string no_hp
+        text alamat
+        string foto
+        enum status "aktif|nonaktif"
+    }
+    masyarakats {
+        bigint id PK
+        bigint user_id FK,UK
+        string nik UK
+        string tempat_lahir
+        date tanggal_lahir
+        enum jenis_kelamin
+        string pekerjaan
+        text alamat_lengkap
+        string desa_kelurahan
+        string kecamatan
+        string kabupaten
+    }
+    petugas {
+        bigint id PK
+        bigint user_id FK,UK
+        string nip UK
+        string jabatan
+        string bagian
+    }
+    kategori_pengajuans {
+        bigint id PK
+        string nama_kategori
+        text deskripsi
+        text persyaratan
+        boolean status
+    }
+    pengajuans {
+        bigint id PK
+        string nomor_pengajuan UK
+        bigint masyarakat_id FK
+        bigint kategori_pengajuan_id FK
+        bigint petugas_id FK
+        string judul_pengajuan
+        text isi_pengajuan
+        date tanggal_pengajuan
+        enum status
+        text catatan
+    }
+    dokumen_pengajuans {
+        bigint id PK
+        bigint pengajuan_id FK
+        string nama_dokumen
+        string jenis_dokumen
+        string nama_file
+        string file_path
+        string tipe_file
+        bigint ukuran_file
+        text keterangan
+    }
+    verifikasi_pengajuans {
+        bigint id PK
+        bigint pengajuan_id FK
+        bigint user_id FK
+        enum hasil
+        text catatan
+        timestamp tanggal_verifikasi
+    }
+    tanggapans {
+        bigint id PK
+        bigint pengajuan_id FK
+        bigint user_id FK
+        text isi_tanggapan
+    }
+    riwayat_pengajuans {
+        bigint id PK
+        bigint pengajuan_id FK
+        bigint user_id FK
+        string status_sebelumnya
+        string status_baru
+        text keterangan
+    }
+    notifikasis {
+        bigint id PK
+        bigint user_id FK
+        string judul
+        text pesan
+        string link
+        boolean sudah_dibaca
+    }
